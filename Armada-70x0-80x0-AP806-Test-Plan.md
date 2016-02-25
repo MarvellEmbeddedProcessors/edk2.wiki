@@ -1,0 +1,121 @@
+# I2C / EEPROM
+Run following tests to ensure I2C / EEPROM works fine.
+
+This should return a list of valid EEPROM devices on I2C bus. Please
+note that proper values should be provided by PcdI2cSlaveAddresses and 
+PcdEepromI2cAddresses.
+
+    eeprom list
+
+In case of Armada7040, 0x50 and 0x57 will be available.
+
+Test reading/writing from EEPROM directly to/from UEFI SHELL:
+
+    eeprom write -c 0x57 -a 0x0 -l 0x10 -d 0xab
+
+Thereafter, EEPROM memory starting from 0x0 should be filled with
+16 bytes equal to 0xab. Check with eeprom read:
+
+    eeprom read -c 0x57 -a 0x0 -l 0x20
+
+(Reset board)
+
+These commands can operate on RAM memory as a source/destination as well.
+Supposing that we know what is in EEPROM memory (0xab as above), following
+procedure will ensure that memory operations work properly:
+
+(copy from EEPROM to RAM)
+
+    eeprom read -m -c 0x57 -a 0x0 -l 0x10 -s 0x200000
+
+(erase data in EEPROM)
+
+    eeprom write -c 0x57 -a 0x0 -l 0x10 -d 0xff
+
+(write data back from RAM)
+
+    eeprom write -m -c 0x57 -a 0x0 -l 0x10 -s 0x200000
+
+(read from EEPROM)
+
+    eeprom read -c 0x57 -a 0x0 -l 0x10
+
+If the last command returns 0xab bytes (or containing another value fed at the beginning), EEPROM operations works fine.
+
+#SPI flash
+Run following tests to ensure that sf command works fine.
+
+Test if controller detects any supported SPI chip. If any is detected, probe command will return its ID.
+
+    sf probe
+
+In case of Armada7040 following output should be seen:
+
+    Detected supported SPI flash with ID=20BA21
+
+Test read/write/erase operations. In order to check correctness of those processes, dmem UEFI Shell utility will be used.
+
+    sf read -a 0x100000 -o 0x100000 -l 32
+
+Next dump memory filled with data from SPI flash
+
+    dmem 0x100000 0x20
+
+Save output of this command. **(1)**
+After that erase another part of SPI flash (remember that erase size should be multiple of erase sector - in case of Armada7040 0x10000).
+
+    sf erase -o 0xe00000 -l 0x10000
+
+Read into RAM content of erased sector and then print this memory.
+
+    sf read -a 0x200000 -o 0xe00000 -l 0x100
+
+    dmem 0x200000 0x100
+
+If everything works OK, set of 0xFF bytes should be seen on the screen.
+Afterwards, write into erased sector data stored into RAM at 0x100000
+
+    sf write -a 0x100000 -o 0xe00000 -l 32
+
+Then read data from flash in order to check correctness
+
+    sf read -a 0x300000 -o 0xe00000 -l 32
+
+    dmem 0x300000 0x20
+
+Compare output with data in point **(1)**
+********************
+**Optional test - update firmware using XDB.**
+
+While running UEFI on Armada7040, set up connection between XDB and board (use "Try Hot Connect and Stop" debugger option) . Next, load ARMADA7040_EFI.img file with updated firmware into RAM at address 0x1000000. Afterwards run the target and perform following steps.
+
+    sf probe
+    sf update -a 0x1000000 -o 0x0 -l <size_of_ARMADA7040_EFI.img>
+
+This process may take a few minutes in case linux binaries are embedded into UEFI image. Then reboot the board. If everything works fine UEFI Shell prompt should be seen.
+********************
+**Update firmware with fupdate command
+
+Assuming that firmware image of size 0xc16000 bytes is stored at offset 0xe00000 in SPI flash, one can perform below steps to first, download image into Uefi.img file and second, update firmware from this image.
+
+Navigate to one of filesystem (needs rw attributes)
+
+    fs2:
+
+Probe SPI bus in order to gather flash chip response
+
+    sf probe
+
+If supported flash is detected, read image and save it as Uefi.img
+
+    sf read -f Uefi.img -o 0xe00000 -l 0xc16000
+
+Check if there is new Uefi.img file with proper size
+
+    ls
+
+Afterwards, use fupdate command to update firmware
+
+    fupdate -f Uefi.img
+
+It takes a while for SPI flash controller to update image, especially if file size is big. If everything works OK, after reboot, one should be able to see updated firmware.
