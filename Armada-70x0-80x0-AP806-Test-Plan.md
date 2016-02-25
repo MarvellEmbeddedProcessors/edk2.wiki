@@ -94,7 +94,7 @@ While running UEFI on Armada7040, set up connection between XDB and board (use "
 
 This process may take a few minutes in case linux binaries are embedded into UEFI image. Then reboot the board. If everything works fine UEFI Shell prompt should be seen.
 ********************
-**Update firmware with fupdate command
+**Update firmware with fupdate command**
 
 Assuming that firmware image of size 0xc16000 bytes is stored at offset 0xe00000 in SPI flash, one can perform below steps to first, download image into Uefi.img file and second, update firmware from this image.
 
