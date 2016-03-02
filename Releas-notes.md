@@ -34,3 +34,6 @@ Detailed list of new features:
       booted using EFI_STUB capability of Linux kernel
 * Documentation
     - User guide and porting guide for each added feature as a part of platform support
+
+Known issues:
+Linux cannot boot successfully with PCSI (SMP) and PCIE enabled. This limitation will be removed after integration with ATF.
