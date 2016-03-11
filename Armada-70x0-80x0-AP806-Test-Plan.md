@@ -26,19 +26,19 @@ procedure will ensure that memory operations work properly:
 
 (copy from EEPROM to RAM)
 
-    eeprom read -m -c 0x57 -a 0x0 -l 0x10 -s 0x200000
+    eeprom read 0x57 0x0 0x10 -m 0x200000
 
 (erase data in EEPROM)
 
-    eeprom write -c 0x57 -a 0x0 -l 0x10 -d 0xff
+    eeprom write 0x57 0x0 0x10 -d 0xff
 
 (write data back from RAM)
 
-    eeprom write -m -c 0x57 -a 0x0 -l 0x10 -s 0x200000
+    eeprom write 0x57 0x0 0x10 -m 0x200000
 
 (read from EEPROM)
 
-    eeprom read -c 0x57 -a 0x0 -l 0x10
+    eeprom read 0x57 0x0 0x10
 
 If the last command returns 0xab bytes (or containing another value fed at the beginning), EEPROM operations works fine.
 
