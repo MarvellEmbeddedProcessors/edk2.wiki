@@ -16,7 +16,7 @@ Test reading/writing from EEPROM directly to/from UEFI SHELL:
 Thereafter, EEPROM memory starting from 0x0 should be filled with
 16 bytes equal to 0xab. Check with eeprom read:
 
-    eeprom read 0x57 0x0 -l 0x20
+    eeprom read 0x57 0x0 0x20
 
 (Reset board)
 
