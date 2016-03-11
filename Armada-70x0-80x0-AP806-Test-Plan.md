@@ -11,12 +11,12 @@ In case of Armada7040, 0x50 and 0x57 will be available.
 
 Test reading/writing from EEPROM directly to/from UEFI SHELL:
 
-    eeprom write -c 0x57 -a 0x0 -l 0x10 -d 0xab
+    eeprom write 0x57 0x0 0x10 -d 0xab
 
 Thereafter, EEPROM memory starting from 0x0 should be filled with
 16 bytes equal to 0xab. Check with eeprom read:
 
-    eeprom read -c 0x57 -a 0x0 -l 0x20
+    eeprom read 0x57 0x0 -l 0x20
 
 (Reset board)
 
@@ -55,7 +55,7 @@ In case of Armada7040 following output should be seen:
 
 Test read/write/erase operations. In order to check correctness of those processes, dmem UEFI Shell utility will be used.
 
-    sf read -a 0x100000 -o 0x100000 -l 32
+    sf read 0x100000 0x100000 32
 
 Next dump memory filled with data from SPI flash
 
@@ -64,22 +64,22 @@ Next dump memory filled with data from SPI flash
 Save output of this command. **(1)**
 After that erase another part of SPI flash (remember that erase size should be multiple of erase sector - in case of Armada7040 0x10000).
 
-    sf erase -o 0xe00000 -l 0x10000
+    sf erase 0xe00000 0x10000
 
 Read into RAM content of erased sector and then print this memory.
 
-    sf read -a 0x200000 -o 0xe00000 -l 0x100
+    sf read 0x200000 0xe00000 0x100
 
     dmem 0x200000 0x100
 
 If everything works OK, set of 0xFF bytes should be seen on the screen.
 Afterwards, write into erased sector data stored into RAM at 0x100000
 
-    sf write -a 0x100000 -o 0xe00000 -l 32
+    sf write 0x100000 0xe00000 32
 
 Then read data from flash in order to check correctness
 
-    sf read -a 0x300000 -o 0xe00000 -l 32
+    sf read 0x300000 0xe00000 32
 
     dmem 0x300000 0x20
 
@@ -90,7 +90,7 @@ Compare output with data in point **(1)**
 While running UEFI on Armada7040, set up connection between XDB and board (use "Try Hot Connect and Stop" debugger option) . Next, load ARMADA7040_EFI.img file with updated firmware into RAM at address 0x1000000. Afterwards run the target and perform following steps.
 
     sf probe
-    sf update -a 0x1000000 -o 0x0 -l <size_of_ARMADA7040_EFI.img>
+    sf update 0x1000000 0x0 <size_of_ARMADA7040_EFI.img>
 
 This process may take a few minutes in case linux binaries are embedded into UEFI image. Then reboot the board. If everything works fine UEFI Shell prompt should be seen.
 ********************
@@ -108,7 +108,7 @@ Probe SPI bus in order to gather flash chip response
 
 If supported flash is detected, read image and save it as Uefi.img
 
-    sf read -f Uefi.img -o 0xe00000 -l 0xc16000
+    sf readfile Uefi.img 0xe00000 0xc16000
 
 Check if there is new Uefi.img file with proper size
 
