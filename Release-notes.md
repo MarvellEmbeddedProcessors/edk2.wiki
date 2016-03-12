@@ -1,3 +1,43 @@
+### r20160312 - Intermediate
+
+######edk2-r20160312
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160312
+######opp-r20160312
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160312
+
+It comprises reworked branch according to Marvell review of r20160302 with SEC phase removal for ATF integration.
+
+Detailed list of improvements:
+
+* Branch
+    - Improve commit logs to follow linaro edk2 convention
+    - Squash commits for each funtionality
+    - Add common Marvell.dec file for all current and future platforms
+    - Add features in convention: one commit for adding support and documentation,
+      second one for enabling on boards
+    - Each new PCD is documented in a same commit
+* Documentation
+    - Update and cleanup
+    - Move to Documentation/Marvell
+    - Split porting guide and driver guidelines
+* ATF
+    - Remove SEC phase, doimage and spl binaries - bootable flash
+      image should be built from ATF level now
+* MppLib
+    - Remove all references to PinMux
+    - Rework code to be generic for all Marvell platforms
+    - Up to 4 chips supported
+* I2C
+    - Add inline comments
+    - Cleanup code
+    - Remove unnecessary flags from eeprom command
+* SPI
+    - Add inline comments
+    - Cleanup code
+    - Remove unnecessary flags from sf command
+* Firmware update command
+    - Add header and magic verification
+
 ### r20160302
 
 ######edk2-r20160302
