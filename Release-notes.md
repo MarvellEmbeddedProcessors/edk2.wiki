@@ -1,3 +1,12 @@
+### r20160316 - Intermediate
+
+######edk2-r20160316
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160316
+######opp-r20160316
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160316
+
+Update comprises small fixes after second round of Marvell review and rework of MppLib (change of PCD layout and the driver itself).
+
 ### r20160312 - Intermediate
 
 ######edk2-r20160312
