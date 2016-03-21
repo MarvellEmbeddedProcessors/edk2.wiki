@@ -1,3 +1,18 @@
+### r20160321 - Intermediate
+
+######edk2-r20160321
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160321
+######opp-r20160316
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160321
+
+Update comprises rebase onto new baseline, submitted to linaro tree (2016.03). It comprise all hitherto support with booting linux example, as well as build script and howto. New feature is XHCI support.
+
+List of improvements:
+* Branch
+    - Rebased onto 2016.03 edk2
+* XHCI
+    - Add XHCI support basing on new PciEmulation driver with generic way of PCD parsing
+
 ### r20160316 - Intermediate
 
 ######edk2-r20160316
