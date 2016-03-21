@@ -5,7 +5,7 @@
 ######opp-r20160316
   https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160321
 
-Update comprises rebase onto new baseline, submitted to linaro tree (2016.03). It comprise all hitherto support with booting linux example, as well as build script and howto. New feature is XHCI support.
+Update comprises rebase onto new baseline, submitted to linaro tree (2016.03). It consists of all hitherto support with booting linux example, as well as build script and howto. New feature is XHCI support.
 
 List of improvements:
 * Branch
