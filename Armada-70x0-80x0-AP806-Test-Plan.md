@@ -122,13 +122,13 @@ It takes a while for SPI flash controller to update image, especially if file si
 
 #USB
 
-In order to check if USB is working properly, plug in two non-empty USB sticks and boot UEFI Shell. View mapping table and see if there are new filesystems' mapping connected with PciRoot/Pci/USB/ devices.
+In order to check if USB is working properly, plug in two non-empty USB DOK and boot UEFI Shell. View mapping table and see if there are new filesystems' mapping connected with PciRoot/Pci/USB/ devices.
 
     map
 
 **NOTE:** Mappings may vary between resets.
 
-Assuming that fs1: and fs2: are filesystems on STICK1 and STICK2 respectively, navigate to STICK1:
+Assuming that fs1: and fs2: are filesystems on DOK1 and DOK2 respectively, navigate to DOK1:
 
     fs1:
 
@@ -140,11 +140,11 @@ List content:
 
     ls
 
-Copy some file between STICKs and name it file.test:
+Copy some file between DOK's and name it file.test:
 
     cp <file_name> fs2:file.test
 
-Then navigate to STICK2:
+Then navigate to DOK2:
 
     fs2:
 
@@ -154,13 +154,15 @@ and view content:
 
 There should be file.test if everything is working OK.
 
+Reset the board and compare the contents of the DOK's.
+
 **NOTE:** If there is no fs mapping after hot-plugging STICK run following command:
 
     map -u
 
-### Booting Linux from USB STICK
+### Booting Linux from USB DOK
 
-Assuming that on USB stick there are Linux kernel named `Linux.efi` and dtb named `devicetree.dtb`, we can test booting Linux from USB stick.
+Assuming that on USB DOK there are Linux kernel named `Linux.efi` and dtb named `devicetree.dtb`, we can test booting Linux from USB DOK.
 
 Firstly, find your memory stick using map command:
 
