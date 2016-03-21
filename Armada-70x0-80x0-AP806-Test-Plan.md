@@ -119,3 +119,80 @@ Afterwards, use fupdate command to update firmware
     fupdate -f Uefi.img
 
 It takes a while for SPI flash controller to update image, especially if file size is big. If everything works OK, after reboot, one should be able to see updated firmware.
+
+#USB
+
+In order to check if USB is working properly, plug in two non-empty USB sticks and boot UEFI Shell. View mapping table and see if there are new filesystems' mapping connected with PciRoot/Pci/USB/ devices.
+
+    map
+
+**NOTE:** Mappings may vary between resets.
+
+Assuming that fs1: and fs2: are filesystems on STICK1 and STICK2 respectively, navigate to STICK1:
+
+    fs1:
+
+Check information about this volume:
+
+    vol
+
+List content:
+
+    ls
+
+Copy some file between STICKs and name it file.test:
+
+    cp <file_name> fs2:file.test
+
+Then navigate to STICK2:
+
+    fs2:
+
+and view content:
+
+    ls
+
+There should be file.test if everything is working OK.
+
+**NOTE:** If there is no fs mapping after hot-plugging STICK run following command:
+
+    map -u
+
+### Booting Linux from USB STICK
+
+Assuming that on USB stick there are Linux kernel named `Linux.efi` and dtb named `devicetree.dtb`, we can test booting Linux from USB stick.
+
+Firstly, find your memory stick using map command:
+
+    map
+
+There should be filesystem assigned to device PciRoot()/Pci()/USB()/HD(). For the purpose of this tutorial, let's assume that it is named "fs3:". Navigate there:
+
+    fs3:
+
+Check if there is present linux kernel and dtb:
+
+    ls
+
+Boot Linux:
+
+    Linux.efi dtb=devicetree.dtb console=ttyS0,115200 [optionally another bootargs]
+
+### Firmware update from USB stick
+Assuming that there is proper UEFI image named `flash-image.bin` on USB stick, updating firmware may be performed from it.
+
+Firstly, find your memory stick using map command:
+
+    map
+
+There should be filesystem assigned to device PciRoot()/Pci()/USB()/HD(). For the purpose of this tutorial, let's assume that it is named "fs3:". Navigate there:
+
+    fs3:
+
+Check if there is present UEFI image:
+
+    ls
+
+Update firmware:
+
+    fupdate -f flash-image.bin
