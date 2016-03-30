@@ -309,3 +309,35 @@ Check in logs, if kernel discovered two sticks and PCIe network card. It should 
     Welcome to Buildroot    
     buildroot login: root    
     #    
+
+# Network operation
+
+On first, list interfaces:
+
+    ifconfig -l
+
+Active interfaces should be marked ("Media present"). Apart from that, connecting / disconnecting cable leads to messages printed to console:
+
+    Pp2Dxe0: link up
+
+Setup given interface:
+
+    ifconfig -s <ethX> static <ip addr> <netmask> <gateway ip>
+
+In order to check RX path send ping from another machine. Packet dump should appear on console:
+
+    Received packet, length is 0x3C
+    FFFF FFFF FFFF  01B 
+    2128 BCB2  8 6  0 1 
+     8 0  6 4  0 1  01B 
+    2128 BCB2 C0A8 C8 3 
+     0 0  0 0  0 0 C0A8 
+    C8 5  0 0  0 0  0 0 
+     0 0  0 0  0 0  0 0 
+     0 0  0 0 
+
+In order to check TX path send ping to another machine:
+
+    ping -_s <ip address of interface> <destination address>
+
+As for now, TX issues persists - error message will be printed.
