@@ -258,3 +258,54 @@ Next, boot Linux according to **Booting Linux from USB DOK** - setting bootargs 
     Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:<path/to/nfs/filesystem> ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth3:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
 
 Check in logs, if kernel discovered two sticks and PCIe network card. It should also mounted successfully via NFS.
+
+*Example logs:*
+
+    (...)    
+    [    2.688985] e1000: Intel(R) PRO/1000 Network Driver - version 7.3.21-k8-NAPI    
+    [    2.696070] e1000: Copyright (c) 1999-2006 Intel Corporation.    
+    [    2.701887] e1000e: Intel(R) PRO/1000 Network Driver - 3.2.6-k    
+    [    2.707750] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.    
+    [    2.713750] e1000e 0000:01:00.0: enabling device (0000 -> 0002)    
+    [    2.720068] e1000e 0000:01:00.0: Interrupt Throttling Rate (ints/sec) set to dynamic conservative mode    
+    [    2.729482] e1000e 0000:01:00.0 0000:01:00.0 (uninitialized): Failed to initialize MSI-X interrupts.  Falling back to MSI interrupts.    
+    [    2.741574] e1000e 0000:01:00.0 0000:01:00.0 (uninitialized): Failed to initialize MSI interrupts.  Falling back to legacy interrupts.    
+    [    2.865205] e1000e 0000:01:00.0 eth3: registered PHC clock    
+    [    2.870730] e1000e 0000:01:00.0 eth3: (PCI Express:2.5GT/s:Width x1) 00:1b:21:62:f9:38    
+    [    2.878688] e1000e 0000:01:00.0 eth3: Intel(R) PRO/1000 Network Connection    
+    [    2.885609] e1000e 0000:01:00.0 eth3: MAC: 3, PHY: 8, PBA No: E25867-006    
+    [    2.892390] igb: Intel(R) Gigabit Ethernet Network Driver - version 5.3.0-k    
+    [    2.899386] igb: Copyright (c) 2007-2014 Intel Corporation.    
+    (...)    
+    [    4.660862] sd 3:0:0:0: [sda] 3915776 512-byte logical blocks: (2.00 GB/1.86 GiB)    
+    [    4.668816] sd 3:0:0:0: [sda] Write Protect is off    
+    [    4.674081] sd 3:0:0:0: [sda] No Caching mode page found    
+    [    4.679440] sd 3:0:0:0: [sda] Assuming drive cache: write through    
+    [    4.687856]  sda: sda1    
+    [    4.691269] sd 3:0:0:0: [sda] Attached SCSI removable disk    
+    [    4.734893] scsi 2:0:0:0: Direct-Access     Kingston DataTraveler 3.0 PMAP PQ: 0 ANSI: 6    
+    [    5.612059] e1000e: eth3 NIC Link is Up 100 Mbps Full Duplex, Flow Control: Rx/Tx    
+    [    5.619699] e1000e 0000:01:00.0 eth3: 10/100 speed: disabling TSO    
+    [    5.647166] IP-Config: Complete:    
+    [    5.650412]      device=eth3, hwaddr=00:1b:21:62:f9:38, ipaddr=10.2.2.237, mask=255.255.0.0, gw=10.2.0.254    
+    [    5.660130]      host=marvell, domain=, nis-domain=(none)    
+    [    5.665565]      bootserver=10.2.0.102, rootserver=10.2.0.102, rootpath=    
+    [    5.869344] sd 2:0:0:0: [sdb] 15364416 512-byte logical blocks: (7.86 GB/7.32 GiB)    
+    [    5.877074] sd 2:0:0:0: [sdb] Write Protect is off    
+    [    5.882024] sd 2:0:0:0: [sdb] No Caching mode page found    
+    [    5.887377] sd 2:0:0:0: [sdb] Assuming drive cache: write through    
+    [    5.919321]  sdb: sdb1    
+    [    5.922665] sd 2:0:0:0: [sdb] Attached SCSI removable disk    
+    (...)    
+    [    5.962755] VFS: Mounted root (nfs filesystem) on device 0:15.    
+    (...)    
+    Starting network...    
+    ip: RTNETLINK answers: File exists    
+    Starting lighttpd: OK    
+    Starting vsftpd: OK    
+    Starting SMB services: done    
+    Starting NMB services: done    
+
+    Welcome to Buildroot    
+    buildroot login: root    
+    #    
