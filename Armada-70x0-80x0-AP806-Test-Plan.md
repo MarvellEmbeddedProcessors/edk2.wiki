@@ -198,3 +198,61 @@ Check if there is present UEFI image:
 Update firmware:
 
     fupdate -f flash-image.bin
+
+### Firmware update from USB stick 2 (multi-feature test)
+Assuming there are two sticks plugged into USB ports (and mapped to fs1: and fs2:), we can test sf, fupdate and usb system while rewritting firmware image. Peform following steps:
+
+Navigate to first stick filesystem:
+
+    fs1:
+
+Assuming there is enough space for Uefi image on USB memory, we can store old firmware on stick:
+
+    sf probe
+    sf readfile UEFI.img 0x0 <UEFI_image_size>
+
+Check if there is new UEFI.img file:
+
+    ls
+
+Copy firmware image between USB sticks:
+
+    cp UEFI.img fs2:UEFI.img
+
+Navigate to fs2: and check content:
+
+    fs2:
+    ls
+
+There should be UEFI.img binary file.
+
+Next, reset board and then break old firmware by erasing first 0x10000 bytes of flash memory:
+
+    sf probe
+    sf erase 0x0 0x10000
+
+Navigate to fs2:
+
+    fs2:
+
+Finally, use fupdate command to update firmware from USB stick:
+
+    fupdate -f UEFI.img
+
+Reset board. If everything is OK, board should successfully reboot.
+
+#ComPhy
+In order to test ComPhyLib in UEFI, we will use 2 USB sticks, PCIe network card and Linux kernel.
+
+Firstly prepare hardware:
+ - Plug two sticks into USB ports
+ - Plug PCIe network card into PCIe Port 2 (SerDes Lane 5)
+
+Then, after burning UEFI, run following command in order to check if USB sticks are visible in Shell:
+
+    map
+
+Next, boot Linux according to **Booting Linux from USB DOK** - setting bootargs properly in order to mount via NFS, e.g:
+    Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth3:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
+
+Check in logs, if kernel discovered two sticks and PCIe network card. It should also mount successfully via NFS.
