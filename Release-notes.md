@@ -21,8 +21,9 @@ List of improvements:
     - Flexible Utmi configuration
 * Others
     - Parsing PCD helper library for obtaining resources stored as strings
-      in PCD's
+      in PCD's - updated PciEmulation
     - Reset library - enables rebooting from uefi shell
+    - Fix for Mpp library according to remarks after phase 1
 
 Known issue:
 - Although marked as sent, TX packets do not reach host.
