@@ -246,15 +246,15 @@ In order to test ComPhyLib in UEFI, we will use 2 USB sticks, PCIe network card 
 
 Firstly prepare hardware:
  - Plug two sticks into USB ports
- - Plug PCIe network card into PCIe Port 2 (SerDes Lane 5)
+ - Plug e1000 network card into PCIe Port 2 (SerDes Lane 5)
 
 Then, after burning UEFI, run following command in order to check if USB sticks are visible in Shell:
 
     map
 
-Next, boot Linux according to **Booting Linux from USB DOK** - setting bootargs properly in order to mount via NFS, e.g:
+Next, boot Linux according to **Booting Linux from USB DOK** - setting bootargs properly in order to mount via NFS using e1000 card, e.g:
 
 
-    Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth3:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
+    Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:<path/to/nfs/filesystem> ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth3:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
 
 Check in logs, if kernel discovered two sticks and PCIe network card. It should also mounted successfully via NFS.
