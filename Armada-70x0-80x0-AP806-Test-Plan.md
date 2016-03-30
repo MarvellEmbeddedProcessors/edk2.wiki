@@ -324,7 +324,7 @@ Setup given interface:
 
     ifconfig -s <ethX> static <ip addr> <netmask> <gateway ip>
 
-In order to check RX path send ping from another machine. Packet dump should appear on console:
+In order to check RX path send ping from another machine. Packet dump (in this case - ARP request) should appear on console:
 
     Received packet, length is 0x3C
     FFFF FFFF FFFF  01B 
