@@ -5,7 +5,7 @@
 ######opp-r20160330
   https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160330
 
-Release comprises network support (with persisting TX issue) - MDIO, PHY, Pp2Dxe drivers, ComPhy + Utmi libraries, Parsing PCD helper library and Reset library.
+Release comprises network support (with persisting TX issue) - MDIO, PHY, Pp2Dxe drivers, ComPhy + Utmi libraries, Parsing PCD helper librar, ICU and Reset libraries.
 
 List of improvements:
 * Pp2Dxe
@@ -24,6 +24,7 @@ List of improvements:
       in PCD's - updated PciEmulation
     - Reset library - enables rebooting from uefi shell
     - Fix for Mpp library according to remarks after phase 1
+    - ICU library
 
 Known issue:
 - Although marked as sent, TX packets do not reach host.
