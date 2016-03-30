@@ -253,6 +253,8 @@ Then, after burning UEFI, run following command in order to check if USB sticks 
     map
 
 Next, boot Linux according to **Booting Linux from USB DOK** - setting bootargs properly in order to mount via NFS, e.g:
+
+
     Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth3:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
 
-Check in logs, if kernel discovered two sticks and PCIe network card. It should also mount successfully via NFS.
+Check in logs, if kernel discovered two sticks and PCIe network card. It should also mounted successfully via NFS.
