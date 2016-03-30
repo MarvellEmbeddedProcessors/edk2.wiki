@@ -1,8 +1,38 @@
+### r20160330
+
+######edk2-r20160330
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160330
+######opp-r20160330
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160330
+
+Release comprises network support (with persisting TX issue) - MDIO, PHY, Pp2Dxe drivers, ComPhy + Utmi libraries, Parsing PCD helper library and Reset library.
+
+List of improvements:
+* Pp2Dxe
+    - Ingress enabled, egress with issues
+* Mdio
+    - Enable SMI bus control and phy configuration
+* Phy
+    - Configuration of 1512 phy
+* Comphy + UTMI
+    - Generic driver - up to 4 chips configurable
+    - Configuration of AP806 and CP110 - PCIe, XHCI, SGMII enabled
+    - SATA needs enhancments along with AHCI driver
+    - Flexible Utmi configuration
+* Others
+    - Parsing PCD helper library for obtaining resources stored as strings
+      in PCD's
+    - Reset library - enables rebooting from uefi shell
+
+Known issue:
+- Although marked as sent, TX packets do not reach host.
+- 1512 phy can be configured as rgmii only.
+
 ### r20160321 - Intermediate
 
 ######edk2-r20160321
   https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160321
-######opp-r20160316
+######opp-r20160321
   https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160321
 
 Update comprises rebase onto new baseline, submitted to linaro tree (2016.03). It consists of all hitherto support with booting linux example, as well as build script and howto. New feature is XHCI support.
