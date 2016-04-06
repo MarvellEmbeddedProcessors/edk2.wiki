@@ -324,6 +324,10 @@ Setup given interface:
 
     ifconfig -s <ethX> static <ip addr> <netmask> <gateway ip>
 
+Alternatively, interface can be setup via DHCP:
+
+    ifconfig -s <ethX> dhcp
+
 In order to check RX path send ping from another machine. Packet dump (in this case - ARP request) should appear on console:
 
     Received packet, length is 0x3C
@@ -340,4 +344,11 @@ In order to check TX path send ping to another machine:
 
     ping -_s <ip address of interface> <destination address>
 
-As for now, TX issues persists - error message will be printed.
+'ping' will provide information if transmission was succesful. 
+
+Additionally, 'tftp' command is available. Following example downloads file to filesystem fsX:
+
+    fsX:
+    tftp <ip address of server> <filename on server> <filename locally>
+
+As for now, tftp suffers from transmission speed issues (it's much slower than in U-Boot).
