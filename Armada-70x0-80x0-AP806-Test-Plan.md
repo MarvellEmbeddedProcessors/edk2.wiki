@@ -328,19 +328,7 @@ Alternatively, interface can be setup via DHCP:
 
     ifconfig -s <ethX> dhcp
 
-In order to check RX path send ping from another machine. Packet dump (in this case - ARP request) should appear on console:
-
-    Received packet, length is 0x3C
-    FFFF FFFF FFFF  01B 
-    2128 BCB2  8 6  0 1 
-     8 0  6 4  0 1  01B 
-    2128 BCB2 C0A8 C8 3 
-     0 0  0 0  0 0 C0A8 
-    C8 5  0 0  0 0  0 0 
-     0 0  0 0  0 0  0 0 
-     0 0  0 0 
-
-In order to check TX path send ping to another machine:
+In order to check TX/RX path send ping to another machine:
 
     ping -_s <ip address of interface> <destination address>
 
