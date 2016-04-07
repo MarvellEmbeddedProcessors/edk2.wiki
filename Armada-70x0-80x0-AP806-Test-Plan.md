@@ -122,11 +122,13 @@ It takes a while for SPI flash controller to update image, especially if file si
 
 #USB
 
-In order to check if USB is working properly, plug in two non-empty USB DOK and boot UEFI Shell. View mapping table and see if there are new filesystems' mapping connected with PciRoot/Pci/USB/ devices.
+In order to check if USB is working properly, plug in two non-empty USB DOK (usb2 or usb3 compatible) and boot UEFI Shell. View mapping table and see if there are new filesystems' mapping connected with PciRoot/Pci/USB/ devices.
 
     map
 
 **NOTE:** Mappings may vary between resets.
+
+**NOTE:** USB DOKs must be FAT formatted in order to work properly.
 
 Assuming that fs1: and fs2: are filesystems on DOK1 and DOK2 respectively, navigate to DOK1:
 
@@ -143,6 +145,8 @@ List content:
 Copy some file between DOK's and name it file.test:
 
     cp <file_name> fs2:file.test
+
+    e.g: cp boot.nsh fs2:file.test
 
 Then navigate to DOK2:
 
@@ -168,9 +172,9 @@ Firstly, find your memory stick using map command:
 
     map
 
-There should be filesystem assigned to device PciRoot()/Pci()/USB()/HD(). For the purpose of this tutorial, let's assume that it is named "fs3:". Navigate there:
+There should be filesystem assigned to device PciRoot()/Pci()/USB()/HD(). For the purpose of this tutorial, let's assume that it is named "fs1:". Navigate there:
 
-    fs3:
+    fs1:
 
 Check if there is present linux kernel and dtb:
 
@@ -179,6 +183,9 @@ Check if there is present linux kernel and dtb:
 Boot Linux:
 
     Linux.efi dtb=devicetree.dtb console=ttyS0,115200 [optionally another bootargs]
+
+    e.g: Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
+
 
 ### Firmware update from USB stick
 Assuming that there is proper UEFI image named `flash-image.bin` on USB stick, updating firmware may be performed from it.
