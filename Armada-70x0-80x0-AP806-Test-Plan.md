@@ -331,13 +331,19 @@ Setup given interface:
 
     ifconfig -s <ethX> static <ip addr> <netmask> <gateway ip>
 
+    e.g: ifconfig -s eth0 static 10.2.2.103 255.255.0.0 10.2.0.254
+
 Alternatively, interface can be setup via DHCP:
 
     ifconfig -s <ethX> dhcp
 
+    e.g: ifconfig -s eth0 dhcp
+
 In order to check TX/RX path send ping to another machine:
 
     ping -_s <ip address of interface> <destination address>
+
+    e.g: ping -_s 10.2.2.103 10.2.0.102
 
 'ping' will provide information if transmission was succesful. 
 
@@ -345,5 +351,8 @@ Additionally, 'tftp' command is available. Following example downloads file to f
 
     fsX:
     tftp <ip address of server> <filename on server> <filename locally>
+
+    eg: fs0:
+    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
 
 As for now, tftp suffers from transmission speed issues (it's much slower than in U-Boot).
