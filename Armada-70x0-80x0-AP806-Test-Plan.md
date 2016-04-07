@@ -186,6 +186,7 @@ Boot Linux:
 
     e.g: Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
 
+#Firmware update
 
 ### Firmware update from USB stick
 Assuming that there is proper UEFI image named `flash-image.bin` on USB stick, updating firmware may be performed from it.
@@ -247,6 +248,8 @@ Finally, use fupdate command to update firmware from USB stick:
     fupdate -f UEFI.img
 
 Reset board. If everything is OK, board should successfully reboot.
+
+### Update from network
 
 #ComPhy
 In order to test ComPhyLib in UEFI, we will use 2 USB sticks, PCIe network card and Linux kernel.
@@ -352,7 +355,9 @@ Additionally, 'tftp' command is available. Following example downloads file to f
     fsX:
     tftp <ip address of server> <filename on server> <filename locally>
 
-    eg: fs0:
+eg:
+
+    fs0:
     FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
 
 As for now, tftp suffers from transmission speed issues (it's much slower than in U-Boot).
