@@ -130,9 +130,9 @@ In order to check if USB is working properly, plug in two non-empty USB DOK (usb
 
 **NOTE:** USB DOKs must be FAT formatted in order to work properly.
 
-Assuming that fs1: and fs2: are filesystems on DOK1 and DOK2 respectively, navigate to DOK1:
+Assuming that fs0: and fs1: are filesystems on DOK1 and DOK2 respectively, navigate to DOK1:
 
-    fs1:
+    fs0:
 
 Check information about this volume:
 
@@ -146,11 +146,13 @@ Copy some file between DOK's and name it file.test:
 
     cp <file_name> fs2:file.test
 
-    e.g: cp boot.nsh fs2:file.test
+e.g:
+
+    cp boot.nsh fs2:file.test
 
 Then navigate to DOK2:
 
-    fs2:
+    fs1:
 
 and view content:
 
@@ -184,7 +186,9 @@ Boot Linux:
 
     Linux.efi dtb=devicetree.dtb console=ttyS0,115200 [optionally another bootargs]
 
-    e.g: Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
+e.g:
+
+    Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
 
 #Firmware update
 
@@ -195,9 +199,9 @@ Firstly, find your memory stick using map command:
 
     map
 
-There should be filesystem assigned to device PciRoot()/Pci()/USB()/HD(). For the purpose of this tutorial, let's assume that it is named "fs3:". Navigate there:
+There should be filesystem assigned to device PciRoot()/Pci()/USB()/HD(). For the purpose of this tutorial, let's assume that it is named "fs0:". Navigate there:
 
-    fs3:
+    fs0:
 
 Check if there is present UEFI image:
 
@@ -208,16 +212,20 @@ Update firmware:
     fupdate -f flash-image.bin
 
 ### Firmware update from USB stick 2 (multi-feature test)
-Assuming there are two sticks plugged into USB ports (and mapped to fs1: and fs2:), we can test sf, fupdate and usb system while rewritting firmware image. Peform following steps:
+Assuming there are two sticks plugged into USB ports (and mapped to fs0: and fs1:), we can test sf, fupdate and usb system while rewritting firmware image. Peform following steps:
 
 Navigate to first stick filesystem:
 
-    fs1:
+    fs0:
 
 Assuming there is enough space for Uefi image on USB memory, we can store old firmware on stick:
 
     sf probe
     sf readfile UEFI.img 0x0 <UEFI_image_size>
+
+e.g:
+
+    sf readfile UEFI.img 0x0 4412408
 
 Check if there is new UEFI.img file:
 
@@ -225,11 +233,11 @@ Check if there is new UEFI.img file:
 
 Copy firmware image between USB sticks:
 
-    cp UEFI.img fs2:UEFI.img
+    cp UEFI.img fs1:UEFI.img
 
-Navigate to fs2: and check content:
+Navigate to fs1: and check content:
 
-    fs2:
+    fs1:
     ls
 
 There should be UEFI.img binary file.
@@ -239,9 +247,9 @@ Next, reset board and then break old firmware by erasing first 0x10000 bytes of 
     sf probe
     sf erase 0x0 0x10000
 
-Navigate to fs2:
+Navigate to fs1:
 
-    fs2:
+    fs1:
 
 Finally, use fupdate command to update firmware from USB stick:
 
@@ -249,7 +257,31 @@ Finally, use fupdate command to update firmware from USB stick:
 
 Reset board. If everything is OK, board should successfully reboot.
 
-### Update from network
+### Update firmware from network
+
+Navigate to one of filesystems (in this tutorial it is fs2:)
+
+    fs2:
+
+Set up one of network interfaces via DHCP
+
+    ifconfig -s <ethX> dhcp
+
+eg:
+
+    ifconfig -s eth0 dhcp
+
+Check if network settings are correct:
+
+    ifconfig -l
+
+Then use fupdate command with '-t' flag in order to update firmware with image from TFTP server
+
+    fupdate -t <Host> <RemoteFilePath>
+
+e.g:
+
+    fupdate -t 10.2.0.102 users/jsd/a7040_rz/flash-image.bin
 
 #ComPhy
 In order to test ComPhyLib in UEFI, we will use 2 USB sticks, PCIe network card and Linux kernel.
@@ -320,7 +352,7 @@ Check in logs, if kernel discovered two sticks and PCIe network card. It should 
     buildroot login: root    
     #    
 
-# Network operation
+# Network operations
 
 On first, list interfaces:
 
@@ -334,19 +366,25 @@ Setup given interface:
 
     ifconfig -s <ethX> static <ip addr> <netmask> <gateway ip>
 
-    e.g: ifconfig -s eth0 static 10.2.2.103 255.255.0.0 10.2.0.254
+e.g:
+
+    ifconfig -s eth0 static 10.2.2.103 255.255.0.0 10.2.0.254
 
 Alternatively, interface can be setup via DHCP:
 
     ifconfig -s <ethX> dhcp
 
-    e.g: ifconfig -s eth0 dhcp
+e.g:
+
+    ifconfig -s eth0 dhcp
 
 In order to check TX/RX path send ping to another machine:
 
     ping -_s <ip address of interface> <destination address>
 
-    e.g: ping -_s 10.2.2.103 10.2.0.102
+e.g:
+
+    ping -_s 10.2.2.103 10.2.0.102
 
 'ping' will provide information if transmission was succesful. 
 
