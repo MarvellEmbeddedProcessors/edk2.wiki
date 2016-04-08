@@ -1,3 +1,33 @@
+### r20160408
+
+######edk2-r20160408
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160408
+######opp-r20160408
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160408
+
+Release comprises functional network support, rebased on the newest edk2-2016.04 and OPP branch submitted to mainline as v2, with firmware update command from file and network (PHASE 3 feature), post review fixes and comphy rework.
+
+List of improvements:
+* Rebase on v2 branch
+    - Replace uart driver with NS-16550 library
+    - Lots of minor fixes
+    - Fix build and operation when building with 'RELEASE' flag
+* Pp2Dxe
+    - Enabled dhcp, boot linux from tftp and firmware update
+    - Finalize cleanup
+* Mdio & MDIO
+    - Update printing information and debug messages, add comments
+    - Change way of initialization and PCD description
+* Comphy + UTMI
+    - Split UTMI into separate library
+    - Rework PCD representation according to review
+* Firmware update
+    - Fix regression after rebase due to changes in Shell code
+
+Known issues:
+- After the data is downloaded to UEFI with network, its speed decreases significantly. No impact on data integrity.
+- Unable to mount to NFS via e1000 after building with 'RELEASE' flag
+
 ### r20160330
 
 ######edk2-r20160330
