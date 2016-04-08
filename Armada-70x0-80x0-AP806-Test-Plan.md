@@ -352,8 +352,8 @@ Check in logs, if kernel discovered two sticks and PCIe network card. It should 
     buildroot login: root    
     #    
 
-# Network operations
-
+# Network
+### Basic operation 
 On first, list interfaces:
 
     ifconfig -l
@@ -399,3 +399,49 @@ eg:
     FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
 
 As for now, tftp suffers from transmission speed issues (it's much slower than in U-Boot).
+
+### Booting Linux from network
+
+Firstly, list interfaces:
+
+    ifconfig -l
+
+Set address statically or using dhcp
+
+    ifconfig -s eth0 dhcp
+
+It may take a few second until it's finalized. Then check port's status
+
+    ifconfig -l
+
+Find filesystem, where the files will be downloaded:
+
+    map -u
+
+Navigate there. For purpose of this tutorial, let's choose fs3:
+
+    fs1:
+
+Download Image:
+
+    tftp <serverip> <path/to/Image>
+
+e.g.
+
+    tftp 10.2.0.102 users/bsz/Image Linux.efi
+
+Download dtb:
+
+    tftp <serverip> <path/to/dtb>
+
+e.g.
+
+    tftp 10.2.0.102 users/bsz/devicetree.dtb devicetree.dtb
+
+Boot Linux:
+
+    Linux.efi dtb=devicetree.dtb console=ttyS0,115200 [optionally another bootargs]
+
+e.g:
+
+    Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
