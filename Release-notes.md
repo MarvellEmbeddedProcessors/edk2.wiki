@@ -8,10 +8,15 @@
 Intermediate release comprise all post-review fixes of r20160408 (except for Pp2Dxe patches), 
 
 List of improvements:
+* Pp2Dxe
+    - Re-enable second port usage. Although transfer-drop issue persists, after fixes
+      the second port is fully operational and doesn't interfere with first one.
 * Post review fixes
     - Minor corrections according to review (documentation, comments and cleanup)
 * Reduce image size to 0.9MB (~1.1MB with ATF)
     - Boot time decreased to 3.63s after building with RELEASE flag (5.71s with DEBUG)
+* Remove edk2-build.sh script and documentation
+    - Now all modified code is 
 
 Known issues:
   https://github.com/MarvellEmbeddedProcessors/edk2/issues
