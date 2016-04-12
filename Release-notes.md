@@ -1,3 +1,21 @@
+### r20160412 - Intermediate
+
+######edk2-r20160412
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160412
+######opp-r20160412
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160412
+
+Intermediate release comprise all post-review fixes of r20160408 (except for Pp2Dxe patches), 
+
+List of improvements:
+* Post review fixes
+    - Minor corrections according to review (documentation, comments and cleanup)
+* Reduce image size to 0.9MB (~1.1MB with ATF)
+    - Boot time decreased to 3.63s after building with RELEASE flag (5.71s with DEBUG)
+
+Known issues:
+  https://github.com/MarvellEmbeddedProcessors/edk2/issues
+
 ### r20160408
 
 ######edk2-r20160408
