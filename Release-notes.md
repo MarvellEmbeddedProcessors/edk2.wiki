@@ -16,7 +16,7 @@ List of improvements:
 * Reduce image size to 0.9MB (~1.1MB with ATF)
     - Boot time decreased to 3.63s after building with RELEASE flag (5.71s with DEBUG)
 * Remove edk2-build.sh script and documentation
-    - Now all modified code is 
+    - Now all modified code is in OpenPlatformPkg
 
 Known issues:
   https://github.com/MarvellEmbeddedProcessors/edk2/issues
