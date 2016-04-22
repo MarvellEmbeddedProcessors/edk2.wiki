@@ -1,3 +1,33 @@
+### r20160422
+
+######edk2-r20160422
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160422
+######opp-r20160422
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160422
+
+Release comprises all PHASE3 features, support for A70x0 A0 board and improvement in network performance.
+
+List of improvements:
+* Support for A70x0_rz A0 board
+    - Create configuration file and build path based on A7040_rz Z1 platform
+* Improve network performance
+    - Fix tftp driver (patch in edk2 tree)
+    - About 80 seconds reduced to ~25 on 10 MB of downloading data
+* Switch and SFP support
+    - Alter ComPhyLib in order to initialize SGMII
+    - Modify MvPhyDxe
+* Post review fixes
+* SATA
+    - Improve PciEmulation driver to support SATA controllers
+    - Enable SATA port for PciEmulation (the same approach as with XHCI)
+* SD/MMC driver
+    - SdMmcPassThru protocol implementation compatible with XENON driver
+    - PciEmulation driver will be used to emulate XENON controller as PCI
+      device (the same approach as with XHCI)
+
+Known issues:
+  https://github.com/MarvellEmbeddedProcessors/edk2/issues
+
 ### r20160412 - Intermediate
 
 ######edk2-r20160412
