@@ -13,7 +13,7 @@ List of improvements:
 * Improve network performance
     - Fix tftp driver (patch in edk2 tree)
     - About 80 seconds reduced to ~25 on 10 MB of downloading data
-* Switch and SFP support
+* Full SOHO switch and SFP support
     - Alter ComPhyLib in order to initialize SGMII
     - Modify MvPhyDxe
 * SATA
