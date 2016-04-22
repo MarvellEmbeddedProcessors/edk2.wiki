@@ -358,9 +358,7 @@ On first, list interfaces:
 
     ifconfig -l
 
-Active interfaces should be marked ("Media present"). Apart from that, connecting / disconnecting cable leads to messages printed to console:
-
-    Pp2Dxe0: link up
+Number of interfaces (and their state) depends on PCD configuration. As for 22nd April release, three interfaces are present: eth0 (always-up SFP), eth1 (always-up switch), eth2 (onboard rj-45). State of the latter should change if cable is plugged/unplugged ("Media present"). 
 
 Setup given interface:
 
@@ -397,8 +395,6 @@ eg:
 
     fs0:
     FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
-
-As for now, tftp suffers from transmission speed issues (it's much slower than in U-Boot).
 
 ### Booting Linux from network
 
