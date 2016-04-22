@@ -16,7 +16,6 @@ List of improvements:
 * Switch and SFP support
     - Alter ComPhyLib in order to initialize SGMII
     - Modify MvPhyDxe
-* Post review fixes
 * SATA
     - Improve PciEmulation driver to support SATA controllers
     - Enable SATA port for PciEmulation (the same approach as with XHCI)
@@ -24,6 +23,7 @@ List of improvements:
     - SdMmcPassThru protocol implementation compatible with XENON driver
     - PciEmulation driver will be used to emulate XENON controller as PCI
       device (the same approach as with XHCI)
+* Post review fixes
 
 Known issues:
   https://github.com/MarvellEmbeddedProcessors/edk2/issues
