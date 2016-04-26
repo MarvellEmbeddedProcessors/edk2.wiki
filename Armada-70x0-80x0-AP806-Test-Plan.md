@@ -358,7 +358,7 @@ On first, list interfaces:
 
     ifconfig -l
 
-Number of interfaces (and their state) depends on PCD configuration. As for 22nd April release, three interfaces are present: eth0 (always-up SFP), eth1 (always-up switch), eth2 (onboard rj-45). State of the latter should change if cable is plugged/unplugged ("Media present"). 
+Number of interfaces (and their state) depends on PCD configuration. As for r20160422 release, three interfaces are present: eth0 (always-up SFP), eth1 (always-up switch), eth2 (onboard rj-45). State of the latter should change if cable is plugged/unplugged ("Media present"). 
 
 Setup given interface:
 
