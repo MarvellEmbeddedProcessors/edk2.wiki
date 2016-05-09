@@ -1,3 +1,25 @@
+### r20160509
+
+######edk2-r20160509
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160509
+######opp-r20160509
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160509
+
+Release comprises fixed SATA support and also improvements already sent upstream in v4 revision.
+
+List of improvements:
+* SATA
+    - Implement quirk via PciEmulation, so that SAM bit in CAP register is properly
+      interpreted
+    - Improve Serdes initialization for SATA in ComPhy
+    - Remove polling on PxCMD.FR flag setting in MdedulePkg/AtaAtapiPassThru
+* I2C/Eeprom
+    - Simplify GUID handling
+* MppLib
+    - Fix possible usage of uninitialized memory
+* Fupdate
+    - Allow dynamic CRC calculation
+
 ### r20160422
 
 ######edk2-r20160422
