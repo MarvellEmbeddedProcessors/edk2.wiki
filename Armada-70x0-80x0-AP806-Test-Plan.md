@@ -302,6 +302,110 @@ e.g:
 
     Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
 
+### SD/MMC
+
+In order to check if SD/MMC is working properly, inser SD card into slot and boot UEFI Shell. View mapping table and see if there are new filesystems' mapping connected with PciRoot/Pci/Sd/ devices.
+
+    map
+
+**NOTE:** Mappings may vary between resets.
+
+**NOTE:** Sd card must be FAT formatted in order to work properly.
+
+### Managing files on SD card
+
+Assuming that fs1: is mapping of SD card, navigate there:
+
+    fs1:
+
+Check information about this volume:
+
+    vol
+
+List content:
+
+    ls
+
+### Copying file between SD card and USB DOK
+
+Assuming that we have DOK inserted into one of USB port and its filesystem is mapped as FS0: in UEFI, we can perform following test.
+
+Copy some file between SD card and USB DOK. Name it file.test:
+
+    cp <file_name> fs0:file.test
+
+e.g:
+
+    cp Image fs0:file.test
+
+Then navigate to DOK2:
+
+    fs0:
+
+and view content:
+
+    ls
+
+There should be file.test on USB DOK if everything is working OK.
+
+### Booting Linux from SD card
+
+Assuming that Linux kernel named `Linux.efi` and dtb named `devicetree.dtb` is present on TFTP server (not obligatory - those files may be present at SD card so far), we can test booting Linux from SD card.
+
+Firstly, find your card using map command:
+
+    map
+
+There should be filesystem assigned to device PciRoot()/Pci()/Sd()/HD(). For the purpose of this tutorial, let's assume that it is named "fs1:". Navigate there:
+
+    fs1:
+
+Configure network interface:
+
+    ifconfig -s eth<interface_number> dhcp
+
+e.g.
+
+    ifconfig -s eth2 dhcp
+
+Download kernel Image:
+
+    tftp <serverip> <path/to/Image>
+
+e.g.
+
+    tftp 10.2.0.102 users/jsd/a7040_rz/Image Linux.efi
+
+Download dtb:
+
+    tftp <serverip> <path/to/dtb>
+
+e.g.
+
+    tftp 10.2.0.102 users/jsd/a7040_rz/armada-7040-db-router.dtb devicetree.dtb
+
+Boot Linux:
+
+    Linux.efi dtb=devicetree.dtb console=ttyS0,115200 [optionally another bootargs]
+
+e.g:
+
+    Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
+
+### Card detection
+
+Assuming there is no card inserted into slot, we can check detection mechanism.
+
+Check file systems' mapping, before inserting card:
+
+    map
+
+Then, insert SD card into slot and remap filesystems
+
+   map -u
+
+There should appear filesystem connected with SD card.
+
 #Firmware update
 
 ### Firmware update from USB stick
@@ -553,3 +657,68 @@ Boot Linux:
 e.g:
 
     Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
+
+### Peridot
+In order to check if switch is working properly, following test may be performed.
+
+Insert network cable into first switch port and then configure interface:
+
+    ifconfig -s eth1
+
+Check network configuration:
+
+    ifconfig -l eth1
+
+Try to ping some address:
+
+    ping -_s <ip address of interface> <destination address>
+
+e.g:
+
+    ping -_s 10.2.2.155 10.2.0.102
+
+'ping' will provide information if transmission was succesful.
+
+Change switch port (e.g. insert cable into port 4 of Peridot switch)
+
+Check network configuration:
+
+    ifconfig -l eth1
+
+Navigate to some filesystem:
+
+    fs1:
+
+Perform downloading file from tftp server:
+
+    tftp <ip address of server> <filename on server> <filename locally>
+
+eg:
+
+    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
+
+Finally, change port one more time (e.g. insert cable into port 7 of Peridot switch) and combine above tests.
+
+Check network configuration:
+
+    ifconfig -l eth1
+
+Try to ping some address:
+
+    ping -_s <ip address of interface> <destination address>
+
+e.g:
+
+    ping -_s 10.2.2.155 10.2.0.102
+
+'ping' will provide information if transmission was succesful. Then navigate to some filesystem:
+
+    fs1:
+
+Perform downloading file from tftp server:
+
+    tftp <ip address of server> <filename on server> <filename locally>
+
+eg:
+
+    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
