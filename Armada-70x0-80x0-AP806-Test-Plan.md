@@ -190,6 +190,98 @@ e.g:
 
     Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
 
+#SATA
+
+In order to check if SATA is working properly, plug in SATA Hard Disk Drive and boot UEFI Shell. View mapping table and see if there are new filesystems' mapping connected with PciRoot/Pci/Sata/ devices.
+
+    map
+
+**NOTE:** Mappings may vary between resets.
+
+**NOTE:** SATA HDD must be FAT formatted in order to work properly.
+
+**NOTE:** If HDD has multiple partitions, those will be seen as separate FSes.
+
+### Managing files on two HDD partitions
+
+Assuming that HDD has two partitions - fs1: and fs2: are filesystems on those partitions navigate to partition 1:
+
+    fs1:
+
+Check information about this volume:
+
+    vol
+
+List content:
+
+    ls
+
+Copy some file between partitions and name it file.test:
+
+    cp <file_name> fs2:file.test
+
+e.g:
+
+    cp boot.nsh fs2:file.test
+
+Then navigate to DOK2:
+
+    fs2:
+
+and view content:
+
+    ls
+
+There should be file.test if everything is working OK.
+
+Reset the board and compare the contents of FSes.
+
+### Copying file between SATA HDD and USB DOK
+
+Assuming that we have DOK inserted into one of USB port and its filesystem is mapped as FS0: in UEFI, we can perform following test.
+
+Copy some file between HDD and USB DOK. Name it file.test:
+
+    cp <file_name> fs0:file.test
+
+e.g:
+
+    cp Image fs0:file.test
+
+Then navigate to DOK2:
+
+    fs0:
+
+and view content:
+
+    ls
+
+There should be file.test on USB DOK if everything is working OK.
+
+### Booting Linux from SATA HDD
+
+Assuming that on SATA HDD there are Linux kernel named `Image` and dtb named `devicetree.dtb`, we can test booting Linux using SATA interface.
+
+Firstly, find your HDD using map command:
+
+    map
+
+There should be filesystem assigned to device PciRoot()/Pci()/Sata()/HD(). For the purpose of this tutorial, let's assume that it is named "fs1:". Navigate there:
+
+    fs1:
+
+Check if there is present linux kernel and dtb:
+
+    ls
+
+Boot Linux:
+
+    Image dtb=devicetree.dtb console=ttyS0,115200 [optionally another bootargs]
+
+e.g:
+
+    Image dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
+
 #Firmware update
 
 ### Firmware update from USB stick
