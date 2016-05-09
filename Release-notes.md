@@ -13,6 +13,8 @@ List of improvements:
       interpreted
     - Improve Serdes initialization for SATA in ComPhy
     - Remove polling on PxCMD.FR flag setting in MdedulePkg/AtaAtapiPassThru
+* ICU library
+    - Remove after moving it to ATF
 * I2C/Eeprom
     - Simplify GUID handling
 * MppLib
