@@ -260,7 +260,7 @@ There should be file.test on USB DOK if everything is working OK.
 
 ### Booting Linux from SATA HDD
 
-Assuming that on SATA HDD there are Linux kernel named `Image` and dtb named `devicetree.dtb`, we can test booting Linux using SATA interface.
+Assuming that Linux kernel named `Linux.efi` and dtb named `devicetree.dtb` is present on TFTP server (not obligatory - those files may be present at disk so far) , we can test booting Linux from SATA HDD.
 
 Firstly, find your HDD using map command:
 
@@ -270,17 +270,37 @@ There should be filesystem assigned to device PciRoot()/Pci()/Sata()/HD(). For t
 
     fs1:
 
-Check if there is present linux kernel and dtb:
+Configure network interface:
 
-    ls
+    ifconfig -s eth<interface_number> dhcp
+
+e.g.
+
+    ifconfig -s eth2 dhcp
+
+Download kernel Image:
+
+    tftp <serverip> <path/to/Image>
+
+e.g.
+
+    tftp 10.2.0.102 users/jsd/a7040_rz/Image Linux.efi
+
+Download dtb:
+
+    tftp <serverip> <path/to/dtb>
+
+e.g.
+
+    tftp 10.2.0.102 users/jsd/a7040_rz/armada-7040-db-router.dtb devicetree.dtb
 
 Boot Linux:
 
-    Image dtb=devicetree.dtb console=ttyS0,115200 [optionally another bootargs]
+    Linux.efi dtb=devicetree.dtb console=ttyS0,115200 [optionally another bootargs]
 
 e.g:
 
-    Image dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
+    Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
 
 #Firmware update
 
