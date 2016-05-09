@@ -5,7 +5,7 @@
 ######opp-r20160509
   https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160509
 
-Release comprises fixed SATA support and also improvements already sent upstream in v4 revision.
+Release comprises fixed SATA support, remvoed ICU library and also improvements already sent upstream in v4 revision.
 
 List of improvements:
 * SATA
