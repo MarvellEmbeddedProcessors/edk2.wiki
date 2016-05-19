@@ -569,16 +569,17 @@ Check in logs, if kernel discovered two sticks and PCIe network card. It should 
     #    
 
 # Network
-### Basic operation 
+### Basic operation
+##### eth0
 On first, list interfaces:
 
     ifconfig -l
 
 Number of interfaces (and their state) depends on PCD configuration. As for r20160422 release, three interfaces are present: eth0 (always-up SFP), eth1 (always-up switch), eth2 (onboard rj-45). State of the latter should change if cable is plugged/unplugged ("Media present"). 
 
-Setup given interface:
+Setup eth0 interface:
 
-    ifconfig -s <ethX> static <ip addr> <netmask> <gateway ip>
+    ifconfig -s eth0 static <ip addr> <netmask> <gateway ip>
 
 e.g:
 
@@ -586,11 +587,112 @@ e.g:
 
 Alternatively, interface can be setup via DHCP:
 
-    ifconfig -s <ethX> dhcp
+    ifconfig -s eth0 dhcp
+
+In order to check TX/RX path send ping to another machine:
+
+    ping -_s <ip address of interface> <destination address>
 
 e.g:
 
-    ifconfig -s eth0 dhcp
+    ping -_s 10.2.2.103 10.2.0.102
+
+'ping' will provide information if transmission was succesful. 
+
+Additionally, 'tftp' command is available. Following example downloads file to filesystem fsX:
+
+    fsX:
+    tftp <ip address of server> <filename on server> <filename locally>
+
+eg:
+
+    fs0:
+    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
+
+### Peridot
+##### eth1
+In order to check if switch is working properly, following test may be performed.
+
+Insert network cable into first switch port and then configure interface:
+
+    ifconfig -s eth1
+
+Check network configuration:
+
+    ifconfig -l eth1
+
+Try to ping some address:
+
+    ping -_s <ip address of interface> <destination address>
+
+e.g:
+
+    ping -_s 10.2.2.155 10.2.0.102
+
+'ping' will provide information if transmission was succesful.
+
+Change switch port (e.g. insert cable into port 4 of Peridot switch)
+
+Check network configuration:
+
+    ifconfig -l eth1
+
+Navigate to some filesystem:
+
+    fs1:
+
+Perform downloading file from tftp server:
+
+    tftp <ip address of server> <filename on server> <filename locally>
+
+eg:
+
+    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
+
+Finally, change port one more time (e.g. insert cable into port 7 of Peridot switch) and combine above tests.
+
+Check network configuration:
+
+    ifconfig -l eth1
+
+Try to ping some address:
+
+    ping -_s <ip address of interface> <destination address>
+
+e.g:
+
+    ping -_s 10.2.2.155 10.2.0.102
+
+'ping' will provide information if transmission was succesful. Then navigate to some filesystem:
+
+    fs1:
+
+Perform downloading file from tftp server:
+
+    tftp <ip address of server> <filename on server> <filename locally>
+
+eg:
+
+    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
+
+##### eth2
+On first, list interfaces:
+
+    ifconfig -l
+
+Number of interfaces (and their state) depends on PCD configuration. As for r20160422 release, three interfaces are present: eth0 (always-up SFP), eth1 (always-up switch), eth2 (onboard rj-45). State of the latter should change if cable is plugged/unplugged ("Media present"). 
+
+Setup eth2 interface:
+
+    ifconfig -s eth2 static <ip addr> <netmask> <gateway ip>
+
+e.g:
+
+    ifconfig -s eth2 static 10.2.2.103 255.255.0.0 10.2.0.254
+
+Alternatively, interface can be setup via DHCP:
+
+    ifconfig -s eth2 dhcp
 
 In order to check TX/RX path send ping to another machine:
 
@@ -657,68 +759,3 @@ Boot Linux:
 e.g:
 
     Linux.efi dtb=devicetree.dtb root=/dev/nfs rw nfsroot=10.2.0.102:/nfsroot/users/mw/br-armv8-le-1/ ip=10.2.2.237:10.2.0.102:10.2.0.254:255.255.0.0:marvell:eth1:off console=ttyS0,115200 earlyprintk=ttyS0,115200 rootwait
-
-### Peridot
-In order to check if switch is working properly, following test may be performed.
-
-Insert network cable into first switch port and then configure interface:
-
-    ifconfig -s eth1
-
-Check network configuration:
-
-    ifconfig -l eth1
-
-Try to ping some address:
-
-    ping -_s <ip address of interface> <destination address>
-
-e.g:
-
-    ping -_s 10.2.2.155 10.2.0.102
-
-'ping' will provide information if transmission was succesful.
-
-Change switch port (e.g. insert cable into port 4 of Peridot switch)
-
-Check network configuration:
-
-    ifconfig -l eth1
-
-Navigate to some filesystem:
-
-    fs1:
-
-Perform downloading file from tftp server:
-
-    tftp <ip address of server> <filename on server> <filename locally>
-
-eg:
-
-    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
-
-Finally, change port one more time (e.g. insert cable into port 7 of Peridot switch) and combine above tests.
-
-Check network configuration:
-
-    ifconfig -l eth1
-
-Try to ping some address:
-
-    ping -_s <ip address of interface> <destination address>
-
-e.g:
-
-    ping -_s 10.2.2.155 10.2.0.102
-
-'ping' will provide information if transmission was succesful. Then navigate to some filesystem:
-
-    fs1:
-
-Perform downloading file from tftp server:
-
-    tftp <ip address of server> <filename on server> <filename locally>
-
-eg:
-
-    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
