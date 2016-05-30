@@ -1,9 +1,7 @@
 # I2C / EEPROM
 Run following tests to ensure I2C / EEPROM works fine.
 
-This should return a list of valid EEPROM devices on I2C bus. Please
-note that proper values should be provided by PcdI2cSlaveAddresses and 
-PcdEepromI2cAddresses.
+This should return a list of valid EEPROM devices on I2C bus. In this tutorial we will use bus 0. Please refer to eeprom help command in order to change bus number. Please note that proper values should be provided by PcdI2cSlaveAddresses and PcdEepromI2cAddresses.
 
     eeprom list
 
@@ -11,12 +9,12 @@ In case of Armada7040, 0x50 and 0x57 will be available.
 
 Test reading/writing from EEPROM directly to/from UEFI SHELL:
 
-    eeprom write 0x57 0x0 0x10 -d 0xab
+    eeprom write 0x57 0x0 0x0 0x10 -d 0xab
 
 Thereafter, EEPROM memory starting from 0x0 should be filled with
 16 bytes equal to 0xab. Check with eeprom read:
 
-    eeprom read 0x57 0x0 0x20
+    eeprom read 0x57 0x0 0x0 0x20
 
 (Reset board)
 
@@ -26,19 +24,19 @@ procedure will ensure that memory operations work properly:
 
 (copy from EEPROM to RAM)
 
-    eeprom read 0x57 0x0 0x10 -m 0x200000
+    eeprom read 0x57 0x0 0x0 0x10 -m 0x200000
 
 (erase data in EEPROM)
 
-    eeprom write 0x57 0x0 0x10 -d 0xff
+    eeprom write 0x57 0x0 0x0 0x10 -d 0xff
 
 (write data back from RAM)
 
-    eeprom write 0x57 0x0 0x10 -m 0x200000
+    eeprom write 0x57 0x0 0x0 0x10 -m 0x200000
 
 (read from EEPROM)
 
-    eeprom read 0x57 0x0 0x10
+    eeprom read 0x57 0x0 0x0 0x10
 
 If the last command returns 0xab bytes (or containing another value fed at the beginning), EEPROM operations works fine.
 
