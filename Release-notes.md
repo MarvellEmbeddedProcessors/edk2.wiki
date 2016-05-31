@@ -7,6 +7,7 @@
 
 Release comprise fixed sd/mmc support with WA for faulty multiblock read/write command, as well as multi-bus I2C support and improved eeprom command. Also Joe's fixes and improvements that helped verify more I2c buses and eMMC operation are included.
 
+List of improvements:
 *SD/MMC
     - align edk2 code to mainline
     - adjust generic code (enable PIO, disable voltage switching and more)
