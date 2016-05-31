@@ -1,3 +1,15 @@
+### r20160530
+
+######edk2-r20160530
+  https://github.com/MarvellEmbeddedProcessors/edk2/commits/edk2-r20160530
+######opp-r20160530
+  https://github.com/MarvellEmbeddedProcessors/edk2-open-platform/commits/opp-r20160530
+
+Release comprise fixed sd/mmc support with WA for faulty multiblock read/write command, as well as multi-bus I2C support and improved eeprom command. Also Joe's fixes and improvements that helped verify more I2c buses and eMMC operation are included.
+
+Known issues:
+https://github.com/MarvellEmbeddedProcessors/edk2/issues
+
 ### r20160509
 
 ######edk2-r20160509
