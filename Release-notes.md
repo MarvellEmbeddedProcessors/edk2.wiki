@@ -7,6 +7,17 @@
 
 Release comprise fixed sd/mmc support with WA for faulty multiblock read/write command, as well as multi-bus I2C support and improved eeprom command. Also Joe's fixes and improvements that helped verify more I2c buses and eMMC operation are included.
 
+*SD/MMC
+    - align edk2 code to mainline
+    - adjust generic code (enable PIO, disable voltage switching and more)
+    - fix SD/MMC and PHY initialization
+*I2C
+    - add multi-bus support
+    - adjust eeprom command
+    - update porting guide
+*SATA
+    - add post-review improvement regarding CP110-A0 sata quirk
+
 Known issues:
 https://github.com/MarvellEmbeddedProcessors/edk2/issues
 
