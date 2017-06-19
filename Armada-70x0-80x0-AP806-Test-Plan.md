@@ -83,42 +83,23 @@ Then read data from flash in order to check correctness
 
 Compare output with data in point **(1)**
 ********************
-**Optional test - update firmware using XDB.**
-
-While running UEFI on Armada7040, set up connection between XDB and board (use "Try Hot Connect and Stop" debugger option) . Next, load ARMADA7040_EFI.img file with updated firmware into RAM at address 0x1000000. Afterwards run the target and perform following steps.
-
-    sf probe
-    sf update 0x1000000 0x0 <size_of_ARMADA7040_EFI.img>
-
-This process may take a few minutes in case linux binaries are embedded into UEFI image. Then reboot the board. If everything works fine UEFI Shell prompt should be seen.
-********************
 **Update firmware with fupdate command**
-
-Assuming that firmware image of size 0xc16000 bytes is stored at offset 0xe00000 in SPI flash, one can perform below steps to first, download image into Uefi.img file and second, update firmware from this image.
 
 Navigate to one of filesystem (needs rw attributes)
 
     fs2:
 
-Probe SPI bus in order to gather flash chip response
-
-    sf probe
-
-If supported flash is detected, read image and save it as Uefi.img
-
-    sf readfile Uefi.img 0xe00000 0xc16000
-
-Check if there is new Uefi.img file with proper size
+Check if there is new flash-image.img file with proper size (aroung 1MB)
 
     ls
 
 Afterwards, use fupdate command to update firmware
 
-    fupdate -f Uefi.img
+    fupdate flash-image.img
 
-It takes a while for SPI flash controller to update image, especially if file size is big. If everything works OK, after reboot, one should be able to see updated firmware.
+If everything works OK, after reboot, one should be able to see updated firmware.
 
-#USB
+# USB
 
 In order to check if USB is working properly, plug in two non-empty USB DOK (usb2 or usb3 compatible) and boot UEFI Shell. View mapping table and see if there are new filesystems' mapping connected with PciRoot/Pci/USB/ devices.
 
