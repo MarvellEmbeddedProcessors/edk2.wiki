@@ -40,7 +40,7 @@ procedure will ensure that memory operations work properly:
 
 If the last command returns 0xab bytes (or containing another value fed at the beginning), EEPROM operations works fine.
 
-#SPI flash
+# SPI flash
 Run following tests to ensure that sf command works fine.
 
 Test if controller detects any supported SPI chip. If any is detected, probe command will return its ID.
