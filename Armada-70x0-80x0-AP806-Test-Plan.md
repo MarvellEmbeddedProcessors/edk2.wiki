@@ -259,19 +259,19 @@ e.g.
 
 Download kernel Image:
 
-    tftp <serverip> <path/to/Image>
+    tftp -i <interface> <serverip> <path/to/Image>
 
 e.g.
 
-    tftp 10.2.0.102 users/jsd/a7040_rz/Image Linux.efi
+    tftp -i eth2 10.2.0.102 users/jsd/a7040_rz/Image Linux.efi
 
 Download dtb:
 
-    tftp <serverip> <path/to/dtb>
+    tftp -i <interface> <serverip> <path/to/dtb>
 
 e.g.
 
-    tftp 10.2.0.102 users/jsd/a7040_rz/armada-7040-db-router.dtb devicetree.dtb
+    tftp -i eth2 10.2.0.102 users/jsd/a7040_rz/armada-7040-db-router.dtb devicetree.dtb
 
 Boot Linux:
 
@@ -349,19 +349,19 @@ e.g.
 
 Download kernel Image:
 
-    tftp <serverip> <path/to/Image>
+    tftp -i <interface> <serverip> <path/to/Image>
 
 e.g.
 
-    tftp 10.2.0.102 users/jsd/a7040_rz/Image Linux.efi
+    tftp -i eth2 10.2.0.102 users/jsd/a7040_rz/Image Linux.efi
 
 Download dtb:
 
-    tftp <serverip> <path/to/dtb>
+    tftp -i <interface> <serverip> <path/to/dtb>
 
 e.g.
 
-    tftp 10.2.0.102 users/jsd/a7040_rz/armada-7040-db-router.dtb devicetree.dtb
+    tftp -i eth2 10.2.0.102 users/jsd/a7040_rz/armada-7040-db-router.dtb devicetree.dtb
 
 Boot Linux:
 
@@ -581,12 +581,12 @@ e.g:
 Additionally, 'tftp' command is available. Following example downloads file to filesystem fsX:
 
     fsX:
-    tftp <ip address of server> <filename on server> <filename locally>
+    tftp -i <interface> <ip address of server> <filename on server> <filename locally>
 
 eg:
 
     fs0:
-    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
+    FS1:\> tftp -i eth2 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
 
 ### Peridot
 ##### eth1
@@ -622,11 +622,11 @@ Navigate to some filesystem:
 
 Perform downloading file from tftp server:
 
-    tftp <ip address of server> <filename on server> <filename locally>
+    tftp -i <interface> <ip address of server> <filename on server> <filename locally>
 
 eg:
 
-    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
+    FS1:\> tftp -i eth2 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
 
 Finally, change port one more time (e.g. insert cable into port 7 of Peridot switch) and combine above tests.
 
@@ -648,11 +648,11 @@ e.g:
 
 Perform downloading file from tftp server:
 
-    tftp <ip address of server> <filename on server> <filename locally>
+    tftp -i <interface> <ip address of server> <filename on server> <filename locally>
 
 eg:
 
-    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
+    FS1:\> tftp -i eth2 10.2.0.102 users/jsd/a7040_rz/flash-image.bin flash-image.bin
 
 ##### eth2
 On first, list interfaces:
@@ -686,12 +686,12 @@ e.g:
 Additionally, 'tftp' command is available. Following example downloads file to filesystem fsX:
 
     fsX:
-    tftp <ip address of server> <filename on server> <filename locally>
+    tftp -i <interface> <ip address of server> <filename on server> <filename locally>
 
 eg:
 
     fs0:
-    FS1:\> tftp 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
+    FS1:\> tftp -i eth2 10.2.0.102 users/jsd/a7040_rz/u-boot-spl.bin spl.bin
 
 ### Booting Linux from network
 
@@ -717,19 +717,19 @@ Navigate there. For purpose of this tutorial, let's choose fs3:
 
 Download Image:
 
-    tftp <serverip> <path/to/Image>
+    tftp -i <interface> <serverip> <path/to/Image>
 
 e.g.
 
-    tftp 10.2.0.102 users/bsz/Image Linux.efi
+    tftp -i eth2 10.2.0.102 users/bsz/Image Linux.efi
 
 Download dtb:
 
-    tftp <serverip> <path/to/dtb>
+    tftp -i <interface> <serverip> <path/to/dtb>
 
 e.g.
 
-    tftp 10.2.0.102 users/bsz/devicetree.dtb devicetree.dtb
+    tftp -i eth2 10.2.0.102 users/bsz/devicetree.dtb devicetree.dtb
 
 Boot Linux:
 
