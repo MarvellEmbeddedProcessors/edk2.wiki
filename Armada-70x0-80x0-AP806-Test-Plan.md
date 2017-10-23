@@ -404,7 +404,7 @@ Check if there is present UEFI image:
 
 Update firmware:
 
-    fupdate -f flash-image.bin
+    fupdate flash-image.bin
 
 ### Firmware update from USB stick 2 (multi-feature test)
 Assuming there are two sticks plugged into USB ports (and mapped to fs0: and fs1:), we can test sf, fupdate and usb system while rewritting firmware image. Peform following steps:
@@ -448,7 +448,7 @@ Navigate to fs1:
 
 Finally, use fupdate command to update firmware from USB stick:
 
-    fupdate -f UEFI.img
+    fupdate UEFI.img
 
 Reset board. If everything is OK, board should successfully reboot.
 
@@ -470,13 +470,15 @@ Check if network settings are correct:
 
     ifconfig -l
 
-Then use fupdate command with '-t' flag in order to update firmware with image from TFTP server
+Then use tftp and fupdate commands in order to update firmware with image from TFTP server:
 
-    fupdate -t <Host> <RemoteFilePath>
+    tftp <Host> <RemoteFilePath>
+    fupdate <LocalFilePath>
 
 e.g:
 
-    fupdate -t 10.2.0.102 users/jsd/a7040_rz/flash-image.bin
+    tftp 10.2.0.102 users/mw/a8k/flash-image.bin
+    fupdate flash-image.bin
 
 #ComPhy
 In order to test ComPhyLib in UEFI, we will use 2 USB sticks, PCIe network card and Linux kernel.
